@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 text-center">
+            <div class="card border-0 shadow-sm p-4 p-md-5" style="border-radius: 35px; background: #ffffff; border: 1px solid rgba(111, 66, 193, 0.08) !important;">
+                
+                <div class="mb-4">
+                    <div class="icon-box-success mb-2" style="background: #e6f9f3; width: 85px; height: 85px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto; color: #20c997; border: 2px solid rgba(32, 201, 151, 0.15);">
+                        <i class="bi bi-check-lg" style="font-size: 2.8rem; -webkit-text-stroke: 1px;"></i>
+                    </div>
+                </div>
+                
+                <h1 class="fw-bold mb-3 display-6" style="color: #4a2874; letter-spacing: -0.5px;">¡Solicitud Enviada con Éxito!</h1>
+                
+                <p class="text-muted mb-4 px-lg-3" style="font-size: 1.05rem; line-height: 1.6;">
+                    Tu postulación para adoptar a <strong style="color: #6f42c1;">{{ nombre_mascota }}</strong> ha sido recibida correctamente. 
+                    El protector de la mascota revisará tu información y se pondrá en contacto contigo a través de los datos que proporcionaste.
+                </p>
+
+                <div class="p-4 mb-4 text-start" style="background-color: #fdf2f8; border-radius: 22px; border: 1px dashed rgba(214, 51, 132, 0.2);">
+                    <h5 class="fw-bold mb-3 d-flex align-items-center gap-2" style="color: #d63384; font-size: 1.05rem;">
+                        <i class="bi bi-info-circle-fill"></i> ¿Qué sigue ahora?
+                    </h5>
+                    <ul class="mb-0 d-flex flex-column gap-2 small text-secondary" style="line-height: 1.4; padding-left: 1.2rem;">
+                        <li>El protector revisará tu entorno familiar y las condiciones de convivencia descritas.</li>
+                        <li>Se verificará tu disposición para cumplir con el Protocolo de Confianza y Tenencia Responsable.</li>
+                        <li>Recibirás una notificación formal directamente en tu perfil de la plataforma o vía WhatsApp.</li>
+                    </ul>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 justify-content-center mt-4">
+                    <a href="{% url 'lista_adopciones' %}" class="btn px-4 py-2.5 rounded-pill shadow-sm text-white fw-bold" style="background-color: #6f42c1; border: none; transition: all 0.3s ease;" onmouseover="this.style.backgroundColor='#5a32a3'; this.style.transform='translateY(-1px)'" onmouseout="this.style.backgroundColor='#6f42c1'; this.style.transform='translateY(0px)'">
+                        Explorar más Mascotas
+                    </a>
+                    <a href="{% url 'index' %}" class="btn btn-outline-secondary px-4 py-2.5 rounded-pill fw-semibold style='transition: all 0.3s ease;'">
+                        Ir al Inicio
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

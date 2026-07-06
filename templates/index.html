@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4"> 
+    <div id="carouselMascotas" class="carousel slide shadow-sm border-0 bg-white" data-bs-ride="carousel" style="border-radius: 35px; border: 1px solid rgba(111, 66, 193, 0.08) !important; overflow: hidden;">
+        <div class="carousel-indicators" style="filter: invert(1); opacity: 0.7;">
+            {% for mascota in mascotas %}
+                <button type="button" data-bs-target="#carouselMascotas" data-bs-slide-to="{{ forloop.counter0 }}" {% if forloop.first %}class="active" style="background-color: #6f42c1;"{% endif %}></button>
+            {% endfor %}
+        </div>
+        
+        <div class="carousel-inner">
+            {% for mascota in mascotas %}
+            <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                <div class="row g-0 align-items-center" style="min-height: 420px;">
+                    <div class="col-md-6">
+                        {% if mascota.foto %}
+                            <img src="{{ mascota.foto.url }}" class="d-block w-100" style="object-fit: cover; height: 420px;" alt="{{ mascota.nombre }}">
+                        {% else %}
+                            <img src="https://placehold.co/600x420/f1ebfa/4a2874?text={{ mascota.nombre }}" class="d-block w-100" style="object-fit: cover; height: 420px;" alt="Imagen por defecto">
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6 p-4 p-md-5 text-start">
+                        <span class="badge rounded-pill mb-2 px-3 py-1.5 small fw-bold" style="background-color: #fdf2f8; color: #d63384; border: 1px solid rgba(214, 51, 132, 0.1);">🐾 Destacado de hoy</span>
+                        <h2 class="display-5 fw-bold mb-2" style="color: #4a2874; letter-spacing: -0.5px;">{{ mascota.nombre }}</h2>
+                        <p class="text-muted mb-4" style="font-size: 1.05rem; line-height: 1.5;">{{ mascota.descripcion|truncatechars:150 }}</p>
+                        <a href="{% url 'lista_adopciones' %}" class="btn px-4 py-2 rounded-pill shadow-sm fw-semibold" style="background-color: #6f42c1; color: white; border: none; transition: all 0.3s ease;" onmouseover="this.style.backgroundColor='#5a32a3'" onmouseout="this.style.backgroundColor='#6f42c1'">
+                            Ver Perfil Completo
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="carousel-item active">
+                <div class="row g-0 align-items-center" style="min-height: 400px;">
+                    <div class="col-md-12 text-center p-5">
+                        <div class="mb-3" style="color: #6f42c1; font-size: 3rem;"><i class="bi bi-house-heart"></i></div>
+                        <h2 class="fw-bold mb-2" style="color: #4a2874;">¡Bienvenidos a Adopción Fácil!</h2>
+                        <p class="text-muted max-width-600 mx-auto">Aún no hay mascotas publicadas en Pudahuel. ¡Sé la primera en registrar un rescate!</p>
+                        <a href="{% url 'dar_en_adopcion' %}" class="btn text-white rounded-pill shadow-sm px-4 mt-3 fw-semibold" style="background-color: #20c997; border: none;">
+                            Publicar Mascota
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselMascotas" data-bs-slide="prev" style="filter: invert(0.8); width: 5%;">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselMascotas" data-bs-slide="next" style="filter: invert(0.8); width: 5%;">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+</div>
+
+<div class="container py-5 mt-3">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold" style="color: #4a2874;">¿Por qué Adopción Fácil?</h2>
+        <p class="text-muted fs-6">Nuestra misión es combatir la crisis de abandono a través de la educación.</p>
+        <div style="background: #f4acd2; height: 4px; width: 50px; margin: 10px auto; border-radius: 10px;"></div>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+        <div class="col-md-4 text-center">
+            <div class="p-4 bg-white shadow-sm h-100" style="border-radius: 24px; border-top: 5px solid #6f42c1; border-left: 1px solid rgba(111, 66, 193, 0.05); border-right: 1px solid rgba(111, 66, 193, 0.05); border-bottom: 1px solid rgba(111, 66, 193, 0.05);">
+                <div class="fs-1 mb-2" style="color: #6f42c1;"><i class="bi bi-megaphone-fill"></i></div>
+                <h3 class="fw-bold mt-2 h4" style="color: #4a2874;">4 Millones</h3>
+                <p class="text-muted small mb-0">De perros y gatos viven en las calles de Chile sin supervisión. Es una crisis que requiere acción urgente.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4 text-center">
+            <div class="p-4 bg-white shadow-sm h-100" style="border-radius: 24px; border-top: 5px solid #f4acd2; border-left: 1px solid rgba(244, 172, 210, 0.05); border-right: 1px solid rgba(244, 172, 210, 0.05); border-bottom: 1px solid rgba(244, 172, 210, 0.05);">
+                <div class="fs-1 mb-2" style="color: #f4acd2;"><i class="bi bi-shield-check"></i></div>
+                <h3 class="fw-bold mt-2 h4" style="color: #4a2874;">12 Millones</h3>
+                <p class="text-muted small mb-0">De mascotas tienen dueño, pero la falta de educación sobre tenencia responsable genera maltrato silencioso.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4 text-center">
+            <div class="p-4 bg-white shadow-sm h-100" style="border-radius: 24px; border-top: 5px solid #20c997; border-left: 1px solid rgba(32, 201, 151, 0.05); border-right: 1px solid rgba(32, 201, 151, 0.05); border-bottom: 1px solid rgba(32, 201, 151, 0.05);">
+                <div class="fs-1 mb-2" style="color: #20c997;"><i class="bi bi-book-fill"></i></div>
+                <h3 class="fw-bold mt-2 h4" style="color: #4a2874;">Educación</h3>
+                <p class="text-muted small mb-0">Promovemos el ODS 3 y 15, educando activamente sobre vacunación, alimentación y bienestar animal.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-5 p-5 text-center shadow-sm text-white" style="border-radius: 35px; background: linear-gradient(135deg, #6f42c1 0%, #4a2874 100%);">
+        <h2 class="fw-bold mb-3" style="letter-spacing: -0.5px;">Un compromiso social y ambiental</h2>
+        <p class="fs-5 opacity-75 max-width-600 mx-auto mb-4" style="font-weight: 300;">Buscamos reducir los riesgos sanitarios de la comuna y proteger nuestros ecosistemas terrestres mediante la adopción consciente.</p>
+        <div>
+            <a href="{% url 'lista_adopciones' %}" class="btn btn-light btn-lg rounded-pill px-5 fw-bold" style="color: #4a2874; font-size: 1rem; border: none; transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-1px)';" onmouseout="this.style.transform='translateY(0px)';">
+                Explorar el Catálogo 🐾
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

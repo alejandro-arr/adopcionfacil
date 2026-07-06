@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4 mb-5">
+
+    <style>
+        .title-boss { color: #4a2874; font-weight: 800; letter-spacing: -0.5px; }
+        .card-girls { border-radius: 24px !important; transition: all 0.3s ease; background: #ffffff; border: 1px solid rgba(111, 66, 193, 0.08) !important; }
+        .card-girls:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(111, 66, 193, 0.1) !important; }
+        .btn-girls-purple { background-color: #6f42c1 !important; color: white !important; font-weight: 600; border: none; transition: all 0.3s ease; }
+        .btn-girls-purple:hover { background-color: #5a32a3 !important; box-shadow: 0 8px 20px rgba(111, 66, 193, 0.3); }
+        .btn-girls-pink { background-color: #f4acd2 !important; color: #4a2874 !important; font-weight: 700; border: none; transition: all 0.3s ease; }
+        .btn-girls-pink:hover { background-color: #e599c0 !important; box-shadow: 0 8px 20px rgba(244, 172, 210, 0.4); }
+        .icon-box-purple { color: #6f42c1; background: #f1ebfa; width: 60px; height: 60px; border-radius: 18px; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-size: 2rem; }
+        .icon-box-pink { color: #d63384; background: #fdebf3; width: 60px; height: 60px; border-radius: 18px; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-size: 2rem; }
+        .badge-admin-pink { background-color: #fdebf3 !important; color: #d63384 !important; font-weight: 700; border: 1px solid rgba(214, 51, 132, 0.2); }
+    </style>
+
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mb-5 pb-3 border-bottom border-light">
+        <div class="text-center text-md-start mb-3 mb-md-0">
+            <h1 class="title-boss h2 mb-1">Centro de Control Operativo</h1>
+            <p class="text-muted small mb-0">Gestión de la comunidad, catálogo de mascotas y recursos de Adopción Fácil</p>
+        </div>
+        <span class="badge badge-admin-pink px-4 py-2 rounded-pill shadow-sm fs-7">
+            Administradora Activa ✨
+        </span>
+    </div>
+
+    <div class="row g-4">
+        
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 card-girls shadow-sm text-center p-3">
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="icon-box-purple">👥</div>
+                        <h5 class="fw-bold text-dark card-title mb-2">Comunidad</h5>
+                        <p class="text-muted small">Control de cuentas, perfiles y roles. Total: {{ total_usuarios }}</p>
+                    </div>
+                    <a href="{% url 'gestionar_usuarios' %}" class="btn btn-girls-purple btn-sm rounded-pill w-100 mt-4 py-2">Ver Usuarios</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 card-girls shadow-sm text-center p-3">
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="icon-box-pink">🐾</div>
+                        <h5 class="fw-bold text-dark card-title mb-2">Catálogo de Rescates</h5>
+                        <p class="text-muted small">Moderación de mascotas publicadas. Total: {{ total_mascotas }}</p>
+                    </div>
+                    <a href="{% url 'gestionar_mascotas' %}" class="btn btn-girls-pink btn-sm rounded-pill w-100 mt-4 py-2">Ver Mascotas</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 card-girls shadow-sm text-center p-3">
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="icon-box-purple">📄</div>
+                        <h5 class="fw-bold text-dark card-title mb-2">Postulaciones</h5>
+                        <p class="text-muted small">Revisión de formularios de adopción. Total: {{ total_solicitudes }}</p>
+                    </div>
+                    <a href="{% url 'gestionar_solicitudes' %}" class="btn btn-girls-purple btn-sm rounded-pill w-100 mt-4 py-2">Ver Solicitudes</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 card-girls shadow-sm text-center p-3">
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="icon-box-pink">🍎</div>
+                        <h5 class="fw-bold text-dark card-title mb-2">Nutrición & Guías</h5>
+                        <p class="text-muted small">Inventario de alimentos sugeridos. Total: {{ total_alimentos }}</p>
+                    </div>
+                    <a href="{% url 'catalogo_alimentos' %}" class="btn btn-girls-pink btn-sm rounded-pill w-100 mt-4 py-2">Ver Catálogo</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

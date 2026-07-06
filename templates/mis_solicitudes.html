@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4 mb-5">
+    <div class="mb-4 pb-2 border-bottom border-light">
+        <h1 class="fw-bold h2 mb-1" style="color: #4a2874; letter-spacing: -0.5px;">Estado de mis Postulaciones</h1>
+        <p class="text-muted small mb-0">Rastrea en tiempo real el progreso de tus acuerdos de adopción responsable</p>
+    </div>
+    
+    <div class="row g-3">
+        {% for s in solicitudes %}
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm bg-white" style="border-radius: 24px; border: 1px solid rgba(111, 66, 193, 0.06) !important; transition: transform 0.2s ease;">
+                <div class="card-body p-4 d-flex align-items-center">
+                    
+                    <div class="me-3.5">
+                        {% if s.fk_mascota.foto %}
+                            <img src="{{ s.fk_mascota.foto.url }}" class="shadow-sm" style="width: 82px; height: 82px; object-fit: cover; border-radius: 50%; border: 2px solid #f1ebfa;">
+                        {% else %}
+                            <div class="d-flex align-items-center justify-content-center text-muted font-monospace" style="width: 82px; height: 82px; border-radius: 50%; background: #f8f9fa; font-size: 0.75rem; border: 1px dashed rgba(111, 66, 193, 0.2);">
+                                Sin Foto
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="flex-grow-1">
+                        <h5 class="fw-bold mb-1" style="color: #4a2874; font-size: 1.15rem;">Solicitud para: {{ s.fk_mascota.nombre }}</h5>
+                        <p class="text-muted font-monospace mb-2.5" style="font-size: 0.8rem;">
+                            <i class="bi bi-calendar-event me-1"></i> Enviada el: {{ s.fecha_envio|date:"d/m/Y" }}
+                        </p>
+                        
+                        {% if s.estado == 'PENDIENTE' %}
+                            <span class="badge px-3 py-1.5 rounded-pill" style="background-color: #fff8e6; color: #ffb020; font-weight: 700; border: 1px solid rgba(255, 176, 32, 0.15);">⏳ En Revisión</span>
+                        {% elif s.estado == 'APROBADO' %}
+                            <span class="badge px-3 py-1.5 rounded-pill" style="background-color: #e6f9f3; color: #20c997; font-weight: 700; border: 1px solid rgba(32, 201, 151, 0.15);">✅ ¡Aprobado!</span>
+                        {% elif s.estado == 'RECHAZADO' %}
+                            <span class="badge px-3 py-1.5 rounded-pill" style="background-color: #fee2e2; color: #ef4444; font-weight: 700; border: 1px solid rgba(239, 68, 68, 0.12);">❌ No aprobado</span>
+                        {% endif %}
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5 bg-white shadow-sm mt-2" style="border-radius: 30px; border: 1px solid rgba(111, 66, 193, 0.08) !important;">
+            <div class="mb-3" style="color: #6f42c1; font-size: 3.5rem;"><i class="bi bi-folder-x"></i></div>
+            <p class="text-muted fs-5 mb-4">Aún no has enviado ninguna solicitud de adopción en la plataforma.</p>
+            <a href="{% url 'lista_adopciones' %}" class="btn px-4 py-2 rounded-pill shadow-sm text-white fw-bold" style="background-color: #6f42c1; border: none; transition: all 0.3s ease;" onmouseover="this.style.backgroundColor='#5a32a3'" onmouseout="this.style.backgroundColor='#6f42c1'">
+                Explorar Catálogo de Mascotas 🐾
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

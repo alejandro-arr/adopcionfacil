@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="card border-0 shadow-sm p-4" style="border-radius: 30px; width: 100%; max-width: 450px; background: #ffffff; border: 1px solid rgba(111, 66, 193, 0.08) !important;">
+        
+        <div class="text-center mb-4">
+            <div class="icon-box-purple mb-3" style="background: #f1ebfa; width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto; color: #6f42c1;">
+                <i class="bi bi-person-heart fs-1"></i>
+            </div>
+            <h2 class="fw-bold" style="color: #4a2874; letter-spacing: -0.5px;">¡Hola de nuevo!</h2>
+            <p class="text-muted small">Ingresa al centro de mando de Adopción Fácil</p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label class="form-label small fw-bold text-uppercase" style="color: #6f42c1; letter-spacing: 0.5px;">Correo Electrónico</label>
+                <input type="email" name="email" class="form-control border-light py-2 px-3 shadow-none" placeholder="tu@correo.com" style="border-radius: 15px; background: #f8f9fa;" required>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label small fw-bold text-uppercase" style="color: #6f42c1; letter-spacing: 0.5px;">Contraseña</label>
+                <input type="password" name="password" class="form-control border-light py-2 px-3 shadow-none" placeholder="••••••••" style="border-radius: 15px; background: #f8f9fa;" required>
+            </div>
+
+            {% if error %}
+                <div class="alert alert-danger py-2 border-0 small text-center" style="border-radius: 12px; background-color: #fee2e2; color: #991b1b;">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <button type="submit" class="btn btn-girls-purple w-100 py-2 mb-3" style="background-color: #6f42c1; color: white; border-radius: 50px; font-weight: 600; border: none; transition: all 0.3s ease;">
+                Entrar al Portal
+            </button>
+        </form>
+
+        <div class="text-center">
+            <p class="small text-muted">¿Aún no tienes cuenta? 
+                <a href="{% url 'registro' %}" class="fw-bold text-decoration-none" style="color: #f4acd2;">Regístrate aquí</a>
+            </p>
+            <hr class="my-3 opacity-10">
+            <a href="{% url 'index' %}" class="text-muted small text-decoration-none">
+                <i class="bi bi-arrow-left"></i> Volver al inicio
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

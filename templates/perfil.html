@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0" style="border-radius: 15px;">
+            <div class="card-header bg-transparent border-0 text-center pt-4">
+                <div class="d-inline-flex justify-content-center align-items-center rounded-circle mb-3" style="width: 80px; height: 80px; background-color: var(--primary-color); color: white; font-size: 2rem;">
+                    {{ usuario.username|make_list|first|upper }}
+                </div>
+                <h2 class="fw-bold mb-0" style="color: var(--primary-color);">Mi Perfil</h2>
+            </div>
+            <div class="card-body px-5 pb-5">
+                <hr class="mb-4" style="border-color: var(--border-color);">
+                
+                <div class="mb-4">
+                    <h5 class="text-muted fw-bold mb-1">Nombre de Usuario</h5>
+                    <p class="fs-5 mb-0">{{ usuario.username }}</p>
+                </div>
+                
+                <div class="mb-4">
+                    <h5 class="text-muted fw-bold mb-1">Correo Electrónico</h5>
+                    <p class="fs-5 mb-0">{{ usuario.email }}</p>
+                </div>
+
+                <div class="mb-4">
+                    <h5 class="text-muted fw-bold mb-1">Rol en la plataforma</h5>
+                    <p class="fs-5 mb-0">
+                        {% if usuario.is_superuser %}
+                            <span class="badge bg-danger">Administrador</span>
+                        {% else %}
+                            <span class="badge" style="background-color: var(--primary-color);">Adoptante / Usuario Regular</span>
+                        {% endif %}
+                    </p>
+                </div>
+
+                <div class="mb-4">
+                    <h5 class="text-muted fw-bold mb-1">Fecha de Registro</h5>
+                    <p class="fs-5 mb-0">{{ usuario.date_joined|date:"d de F de Y" }}</p>
+                </div>
+
+                <div class="d-grid mt-5">
+                    <a href="{% url 'index' %}" class="btn btn-outline-secondary rounded-pill py-2">Volver al Inicio</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

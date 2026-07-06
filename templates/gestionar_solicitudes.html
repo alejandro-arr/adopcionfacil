@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4 mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom border-light">
+        <div>
+            <h1 class="fw-bold h2 mb-1" style="color: #4a2874; letter-spacing: -0.5px;">Control de Solicitudes</h1>
+            <p class="text-muted small mb-0">Historial y auditoría de formularios enviados por postulantes de la comuna</p>
+        </div>
+        <a href="{% url 'panel_admin' %}" class="btn btn-sm rounded-pill px-3 shadow-none text-muted border" style="background: #ffffff; font-weight: 600; transition: all 0.3s ease;" onmouseover="this.style.background='#f8f9fa'" onmouseout="this.style.background='#ffffff'">
+            <i class="bi bi-arrow-left"></i> Volver al Panel
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm p-4 bg-white" style="border-radius: 30px; border: 1px solid rgba(111, 66, 193, 0.08) !important;">
+        <h5 class="mb-4 fw-bold" style="color: #4a2874;"><i class="bi bi-file-earmark-text-fill me-1"></i> Rastreo de Postulaciones Globales</h5>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr style="background-color: #fdf2f8; color: #4a2874; font-size: 0.85rem;" class="text-uppercase fw-bold">
+                        <th style="width: 25%; border-radius: 15px 0 0 15px;" class="ps-3">Mascota</th>
+                        <th style="width: 25%;">Postulante</th>
+                        <th style="width: 20%;">RUT / Teléfono</th>
+                        <th style="width: 15%; text-align: center;">Estado Actual</th>
+                        <th style="width: 15%; text-align: center; border-radius: 0 15px 15px 0;">Resolución</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for sol in solicitudes %}
+                    <tr style="border-bottom: 1px solid #f8f5f9;">
+                        <td class="ps-3 py-3">
+                            <strong style="color: #4a2874;">{{ sol.fk_mascota.nombre }}</strong>
+                            <span class="badge rounded-pill ms-1 font-normal text-muted" style="background: #f1ebfa; font-size: 0.7rem;">{{ sol.fk_mascota.categoria }}</span>
+                        </td>
+                        <td>
+                            <span class="fw-semibold text-dark">{{ sol.fk_usuario.nombre_completo }}</span>
+                            <br><small class="text-muted small" style="font-size: 0.8rem;">{{ sol.ocupacion }}</small>
+                        </td>
+                        <td>
+                            <span class="font-monospace small d-block text-secondary fw-semibold">{{ sol.rut }}</span>
+                            <small class="text-muted font-monospace"><i class="bi bi-telephone small"></i> {{ sol.telefono }}</small>
+                        </td>
+                        <td class="text-center">
+                            {% if sol.estado == 'PENDIENTE' %}
+                                <span class="badge px-3 py-1.5 rounded-pill" style="background-color: #fff8e6; color: #ffb020; font-weight: 700; border: 1px solid rgba(255, 176, 32, 0.2);">Pendiente</span>
+                            {% elif sol.estado == 'APROBADO' %}
+                                <span class="badge px-3 py-1.5 rounded-pill" style="background-color: #e6f9f3; color: #20c997; font-weight: 700; border: 1px solid rgba(32, 201, 151, 0.2);">Aprobado</span>
+                            {% else %}
+                                <span class="badge px-3 py-1.5 rounded-pill" style="background-color: #fee2e2; color: #ef4444; font-weight: 700; border: 1px solid rgba(239, 68, 68, 0.15);">Rechazado</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-center">
+                            {% if sol.estado == 'PENDIENTE' %}
+                            <div class="btn-group">
+                                <a href="{% url 'cambiar_estado' sol.id_formulario 'APROBADO' %}" class="btn btn-success btn-sm border-0 shadow-none px-2.5" style="border-radius: 10px 0 0 10px; background-color: #e6f9f3; color: #1ba87e;" title="Aprobar"><i class="bi bi-check-lg"></i></a>
+                                <a href="{% url 'cambiar_estado' sol.id_formulario 'RECHAZADO' %}" class="btn btn-danger btn-sm border-0 shadow-none px-2.5" style="border-radius: 0 10px 10px 0; background-color: #fee2e2; color: #b91c1c;" title="Rechazar"><i class="bi bi-x-lg"></i></a>
+                            </div>
+                            {% else %}
+                                <span class="text-muted small font-monospace bg-light px-2 py-1 rounded-pill" style="font-size: 0.75rem;">Evaluado</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-5 small bg-light-subtle" style="border-radius: 20px;">
+                            <i class="bi bi-clipboard-x d-block fs-2 text-muted mb-2"></i> No se registran solicitudes de adopción en el sistema.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

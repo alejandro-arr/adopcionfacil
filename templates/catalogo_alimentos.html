@@ -1,0 +1,284 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+
+{% block content %}
+
+<div class="container mt-4 mb-5">
+
+    <div class="text-center mb-5">
+
+        <h1 class="fw-bold display-5 mb-1" style="color: #4a2874; letter-spacing: -0.5px;">Catálogo Comparativo de Alimentos</h1>
+
+        <p class="text-muted small">Premios y marcas sugeridas según su aporte nutricional y rango de precios </p>
+
+        <div style="background: #f4acd2; height: 4px; width: 60px; margin: 10px auto; border-radius: 10px;"></div>
+
+    </div>
+
+
+
+    {% if request.session.usuario_rol == 3 %}
+
+    <div class="row mb-4">
+
+        <div class="col-12 text-end">
+
+            <a href="#" class="btn btn-boss-pink btn-sm rounded-pill px-4 py-2 shadow-sm">
+
+                <i class="bi bi-plus-circle-fill me-2"></i> Registrar Nuevo Alimento
+
+            </a>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+
+    <ul class="nav nav-pills justify-content-center gap-2 mb-4" id="alimentosTab" role="tablist">
+
+        <li class="nav-item" role="presentation">
+
+            <button class="nav-link active rounded-pill fw-bold px-4 py-2" id="perros-tab" data-bs-toggle="tab" data-bs-target="#perros-pane" type="button" role="tab">🐶 Perros</button>
+
+        </li>
+
+        <li class="nav-item" role="presentation">
+
+            <button class="nav-link rounded-pill fw-bold px-4 py-2" id="gatos-tab" data-bs-toggle="tab" data-bs-target="#gatos-pane" type="button" role="tab">🐱 Gatos</button>
+
+        </li>
+
+        <li class="nav-item" role="presentation">
+
+            <button class="nav-link rounded-pill fw-bold px-4 py-2" id="exoticos-tab" data-bs-toggle="tab" data-bs-target="#exoticos-pane" type="button" role="tab">🐹 Exóticos</button>
+
+        </li>
+
+    </ul>
+
+
+
+    <div class="tab-content" id="alimentosTabContent">
+
+        <div class="tab-pane fade show active" id="perros-pane" role="tabpanel" tabindex="0">
+
+            <div class="card border-0 shadow-sm p-4 bg-white" style="border-radius: 30px; border: 1px solid rgba(111, 66, 193, 0.08) !important;">
+
+                <h5 class="mb-4 fw-bold" style="color: #6f42c1;"><i class="bi bi-bookmark-star-fill me-1"></i> Alimentos Sugeridos para Caninos</h5>
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle mb-0">
+
+                        <thead>
+
+                            <tr style="background-color: #f1ebfa; color: #4a2874; font-size: 0.85rem;" class="text-uppercase fw-bold">
+
+                                <th style="width: 20%;" class="ps-3">Calidad</th>
+
+                                <th style="width: 20%;">Marca</th>
+
+                                <th style="width: 20%;">Precio Estimado</th>
+
+                                <th style="width: 40%;">Detalles Nutricionales</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for alim in alimentos_perros %}
+
+                            <tr style="border-bottom: 1px solid #f8f5f9;">
+
+                                <td class="ps-3 py-3">
+
+                                    <span class="badge rounded-pill px-2.5 py-1.5 bg-light text-dark fw-bold">{{ alim.calidad }}</span>
+
+                                </td>
+
+                                <td><strong style="color: #2b2f33;">{{ alim.marca }}</strong></td>
+
+                                <td class="fw-bold" style="color: #4a2874;">${{ alim.precio_estimado }}</td>
+
+                                <td><small class="text-secondary">{{ alim.descripcion }}</small></td>
+
+                            </tr>
+
+                            {% empty %}
+
+                            <tr>
+
+                                <td colspan="4" class="text-center text-muted py-4 small">No se registran marcas de perros en la base de datos actual.</td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="tab-pane fade" id="gatos-pane" role="tabpanel" tabindex="0">
+
+            <div class="card border-0 shadow-sm p-4 bg-white" style="border-radius: 30px; border: 1px solid rgba(111, 66, 193, 0.08) !important;">
+
+                <h5 class="mb-4 fw-bold" style="color: #6f42c1;"><i class="bi bi-bookmark-star-fill me-1"></i> Alimentos Sugeridos para Felinos</h5>
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle mb-0">
+
+                        <thead>
+
+                            <tr style="background-color: #f1ebfa; color: #4a2874; font-size: 0.85rem;" class="text-uppercase fw-bold">
+
+                                <th style="width: 20%;" class="ps-3">Calidad</th>
+
+                                <th style="width: 20%;">Marca</th>
+
+                                <th style="width: 20%;">Precio Estimado</th>
+
+                                <th style="width: 40%;">Detalles Nutricionales</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for alim in alimentos_gatos %}
+
+                            <tr style="border-bottom: 1px solid #f8f5f9;">
+
+                                <td class="ps-3 py-3">
+
+                                    <span class="badge rounded-pill px-2.5 py-1.5 bg-light text-dark fw-bold">{{ alim.calidad }}</span>
+
+                                </td>
+
+                                <td><strong style="color: #2b2f33;">{{ alim.marca }}</strong></td>
+
+                                <td class="fw-bold" style="color: #4a2874;">${{ alim.precio_estimado }}</td>
+
+                                <td><small class="text-secondary">{{ alim.descripcion }}</small></td>
+
+                            </tr>
+
+                            {% empty %}
+
+                            <tr>
+
+                                <td colspan="4" class="text-center text-muted py-4 small">No se registran marcas de gatos en la base de datos actual.</td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="tab-pane fade" id="exoticos-pane" role="tabpanel" tabindex="0">
+
+            <div class="card border-0 shadow-sm p-4 bg-white" style="border-radius: 30px; border: 1px solid rgba(111, 66, 193, 0.08) !important;">
+
+                <h5 class="mb-4 fw-bold" style="color: #6f42c1;"><i class="bi bi-bookmark-star-fill me-1"></i> Alimentos Sugeridos para Animales Exóticos</h5>
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle mb-0">
+
+                        <thead>
+
+                            <tr style="background-color: #f1ebfa; color: #4a2874; font-size: 0.85rem;" class="text-uppercase fw-bold">
+
+                                <th style="width: 20%;" class="ps-3">Calidad</th>
+
+                                <th style="width: 20%;">Marca</th>
+
+                                <th style="width: 20%;">Precio Estimado</th>
+
+                                <th style="width: 40%;">Detalles Nutricionales</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for alim in alimentos_exoticos %}
+
+                            <tr style="border-bottom: 1px solid #f8f5f9;">
+
+                                <td class="ps-3 py-3">
+
+                                    <span class="badge rounded-pill px-2.5 py-1.5 bg-light text-dark fw-bold">{{ alim.calidad }}</span>
+
+                                </td>
+
+                                <td><strong style="color: #2b2f33;">{{ alim.marca }}</strong></td>
+
+                                <td class="fw-bold" style="color: #4a2874;">${{ alim.precio_estimado }}</td>
+
+                                <td><small class="text-secondary">{{ alim.descripcion }}</small></td>
+
+                            </tr>
+
+                            {% empty %}
+
+                            <tr>
+
+                                <td colspan="4" class="text-center text-muted py-4 small">No se registran marcas exóticas en la base de datos actual.</td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<style>
+
+    #alimentosTab .nav-link { color: #4a2874; background-color: #ffffff; border: 1px solid rgba(111, 66, 193, 0.12); }
+
+    #alimentosTab .nav-link.active { color: #ffffff !important; background-color: #6f42c1 !important; border-color: #6f42c1 !important; }
+
+</style>
+
+{% endblock %}

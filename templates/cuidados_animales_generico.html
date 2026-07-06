@@ -1,0 +1,220 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4 mb-5">
+    <div class="text-center mb-5">
+        <h1 class="fw-bold display-5 mb-1" style="color: #4a2874; letter-spacing: -0.5px;">Evaluador de Compatibilidad y Estilo de Vida</h1>
+        <p class="text-muted small">Analiza la compatibilidad de cada raza con tu hogar, familia y rutina diaria antes de adoptar (Tenencia Responsable · ODS 15)</p>
+        <div style="background: #f4acd2; height: 4px; width: 60px; margin: 10px auto; border-radius: 10px;"></div>
+    </div>
+
+
+
+    <div class="row justify-content-center mb-5">
+        <div class="col-md-6">
+            <form method="GET" action="{% url 'guia_cuidados' %}" class="d-flex shadow-sm p-2 bg-white" style="border-radius: 50px; border: 1px solid rgba(111, 66, 193, 0.1);">
+                <input type="text" name="buscar_raza" class="form-control border-0 px-4 shadow-none" 
+                       placeholder="Ej: Pug, Pastor Alemán, Siamés..." value="{{ query|default:'' }}" style="background: transparent; color: #2b2f33;">
+                <button type="submit" class="btn rounded-pill px-4 fw-bold text-white shadow-none" style="background-color: #6f42c1; border: none; transition: all 0.3s ease;" onmouseover="this.style.backgroundColor='#5a32a3'" onmouseout="this.style.backgroundColor='#6f42c1'">
+                    Consultar
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        {% if datos_api or raza %}
+            {% if raza %}
+            <div class="col-12 mb-2">
+                <span class="badge px-3 py-1.5 rounded-pill mb-2 text-uppercase" style="background-color: #f1ebfa; color: #6f42c1; font-weight: 700;">🐾 {{ raza.especie }}</span>
+                <h2 class="fw-bold display-6" style="color: #4a2874; letter-spacing: -0.5px;">Resultados para: {{ raza.nombre_raza }}</h2>
+            </div>
+            {% elif datos_api %}
+            <div class="col-12 mb-2">
+                <span class="badge px-3 py-1.5 rounded-pill mb-2 text-uppercase" style="background-color: #e6fcf5; color: #0ca678; font-weight: 700;">🌐 Consulta API Externa</span>
+                <h2 class="fw-bold display-6" style="color: #4a2874; letter-spacing: -0.5px;">Resultados para: {{ query }}</h2>
+            </div>
+            {% endif %}
+
+            {% if datos_api %}
+            <div class="col-12 mb-4">
+                <div class="card border-0 shadow-sm overflow-hidden card-hover-effect" style="border-radius: 28px; background: #ffffff; border: 1px solid rgba(111, 66, 193, 0.12) !important;">
+                    <div class="p-3 px-4 text-white d-flex justify-content-between align-items-center flex-wrap gap-2" style="background: linear-gradient(135deg, #059669 0%, #0d9488 100%);">
+                        <span class="fw-bold d-flex align-items-center gap-2" style="font-size: 0.95rem;">
+                            <i class="bi bi-patch-check-fill fs-5"></i> Test de Compatibilidad Verificado · {{ datos_api.fuente_api }}
+                        </span>
+                        <span class="badge bg-white text-dark px-3 py-1.5 rounded-pill shadow-sm small fw-bold">
+                            ODS 15 · Adopción Responsable
+                        </span>
+                    </div>
+                    <div class="row g-0 align-items-stretch">
+                        {% if datos_api.foto_url %}
+                        <div class="col-lg-4 d-flex align-items-center bg-light">
+                            <img src="{{ datos_api.foto_url }}" class="w-100 h-100" alt="{{ datos_api.nombre_api }}" style="min-height: 320px; max-height: 420px; object-fit: cover;">
+                        </div>
+                        {% endif %}
+                        <div class="col-lg-{% if datos_api.foto_url %}8{% else %}12{% endif %} p-4 p-md-5 d-flex flex-column justify-content-center">
+                            <div class="d-flex justify-content-between align-items-start mb-3 flex-wrap gap-2">
+                                <div>
+                                    <span class="text-uppercase text-muted fw-bold small" style="letter-spacing: 1px;">Perfil de Compatibilidad</span>
+                                    <h3 class="fw-bold mb-1 display-6" style="color: #4a2874; letter-spacing: -0.5px;">{{ datos_api.nombre_api }}</h3>
+                                    {% if datos_api.origen %}
+                                    <span class="text-muted small"><i class="bi bi-globe-americas me-1"></i>Origen: {{ datos_api.origen }}</span>
+                                    {% endif %}
+                                </div>
+                                {% if datos_api.grupo_raza %}
+                                <span class="badge rounded-pill px-3 py-1.5" style="background-color: #f1ebfa; color: #6f42c1; font-weight: 600; font-size: 0.85rem;">
+                                    <i class="bi bi-tag-fill me-1"></i>{{ datos_api.grupo_raza }}
+                                </span>
+                                {% endif %}
+                            </div>
+
+                            <!-- TARJETAS DE COMPATIBILIDAD INTELIGENTES -->
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-4">
+                                    <div class="p-3 bg-light border rounded-4 h-100 d-flex flex-column justify-content-between shadow-sm" style="border-color: rgba(5, 150, 105, 0.2) !important; background: #f0fdf4 !important;">
+                                        <div>
+                                            <div class="d-flex align-items-center gap-1 mb-1">
+                                                <span class="fs-5">🏡</span>
+                                                <strong class="small text-uppercase text-dark" style="letter-spacing: 0.5px;">Espacio & Hogar</strong>
+                                            </div>
+                                            <p class="small text-secondary mb-2 fw-medium">{{ datos_api.compatibilidad_espacio }}</p>
+                                        </div>
+                                        <div class="border-top pt-2 mt-1">
+                                            <small class="d-block text-muted" style="font-size: 0.75rem;"><strong>Peso est.:</strong> {{ datos_api.peso }} kg</small>
+                                            {% if datos_api.altura %}<small class="d-block text-muted" style="font-size: 0.75rem;"><strong>Altura:</strong> {{ datos_api.altura }} cm</small>{% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="p-3 bg-light border rounded-4 h-100 d-flex flex-column justify-content-between shadow-sm" style="border-color: rgba(111, 66, 193, 0.2) !important; background: #fbf7ff !important;">
+                                        <div>
+                                            <div class="d-flex align-items-center gap-1 mb-1">
+                                                <span class="fs-5">⚡</span>
+                                                <strong class="small text-uppercase text-dark" style="letter-spacing: 0.5px;">Tiempo & Rutina</strong>
+                                            </div>
+                                            <p class="small text-secondary mb-2 fw-medium">{{ datos_api.compatibilidad_rutina }}</p>
+                                        </div>
+                                        <div class="border-top pt-2 mt-1">
+                                            <small class="d-block text-muted" style="font-size: 0.75rem;"><strong>Energía:</strong> {% if datos_api.nivel_energia %}{{ datos_api.nivel_energia }}/5 ⭐{% else %}Moderada{% endif %}</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="p-3 bg-light border rounded-4 h-100 d-flex flex-column justify-content-between shadow-sm" style="border-color: rgba(13, 148, 136, 0.2) !important; background: #f0fdfa !important;">
+                                        <div>
+                                            <div class="d-flex align-items-center gap-1 mb-1">
+                                                <span class="fs-5">👨‍👩‍👧</span>
+                                                <strong class="small text-uppercase text-dark" style="letter-spacing: 0.5px;">Familia & Niños</strong>
+                                            </div>
+                                            <p class="small text-secondary mb-2 fw-medium">{{ datos_api.compatibilidad_familia }}</p>
+                                        </div>
+                                        <div class="border-top pt-2 mt-1">
+                                            <small class="d-block text-muted" style="font-size: 0.75rem;"><strong>Con Niños:</strong> {% if datos_api.amigabilidad_ninos %}{{ datos_api.amigabilidad_ninos }}/5 ⭐{% else %}Alta{% endif %}</small>
+                                            {% if datos_api.amigabilidad_perros %}<small class="d-block text-muted" style="font-size: 0.75rem;"><strong>Con Perros:</strong> {{ datos_api.amigabilidad_perros }}/5 ⭐</small>{% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="p-3 mb-3" style="background-color: #f8f9fa; border-radius: 18px; border-left: 4px solid #6f42c1;">
+                                <h6 class="fw-bold mb-1" style="color: #4a2874; font-size: 0.9rem;">
+                                    <i class="bi bi-person-heart text-danger me-1"></i> Perfil Conductual para el Adoptante:
+                                </h6>
+                                <p class="text-secondary mb-0 fw-medium" style="font-size: 0.95rem;">
+                                    {{ datos_api.temperamento }}
+                                </p>
+                                <small class="text-muted d-block mt-1" style="font-size: 0.75rem;">
+                                    * Conocer su personalidad ayuda a prever la adaptación al nuevo hogar y seleccionar técnicas de adiestramiento en positivo.
+                                </small>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mt-2 pt-3 border-top">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="fs-4">❤️</span>
+                                    <div>
+                                        <small class="text-muted d-block text-uppercase fw-bold" style="font-size: 0.7rem;">Compromiso de Vida</small>
+                                        <strong class="text-dark">{{ datos_api.esperanza_vida }}</strong>
+                                    </div>
+                                </div>
+                                <a href="{% url 'lista_adopciones' %}" class="btn rounded-pill px-4 py-2 fw-bold text-white shadow-sm" style="background: linear-gradient(135deg, #059669 0%, #0d9488 100%); border: none; transition: all 0.3s ease;">
+                                    <i class="bi bi-heart-fill me-1"></i> ¿Eres compatible? ¡Ver mascotas en adopción!
+                                </a>
+                            </div>
+
+                            {% if datos_api.descripcion %}
+                            <p class="text-secondary small mt-3 mb-0 border-top pt-2">
+                                {{ datos_api.descripcion }}
+                            </p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            {% if raza and cuidados %}
+            <div class="col-12 mt-4">
+                <h4 class="fw-bold mb-3" style="color: #4a2874;"><i class="bi bi-book-half me-1"></i> Manual de Cuidados Post-Adopción para {{ raza.nombre_raza }}:</h4>
+            </div>
+            
+            {% for cuidado in cuidados %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm d-flex flex-column justify-content-between card-hover-effect" style="border-radius: 24px; overflow: hidden; background: #ffffff; border: 1px solid rgba(111, 66, 193, 0.06) !important; transition: all 0.3s ease;">
+                    <div>
+                        <div class="py-3 px-4 text-center text-white" style="background-color: #6f42c1;">
+                            <h5 class="card-title mb-0 fw-bold" style="font-size: 1.05rem; letter-spacing: -0.2px;">{{ cuidado.fk_categoria.nombre }}</h5>
+                        </div>
+                        <div class="card-body p-4">
+                            <p class="card-text text-secondary mb-0" style="line-height: 1.5; font-size: 0.95rem;">
+                                {{ cuidado.titulo }}
+                            </p>
+                        </div>
+                    </div>
+                    
+                    {% if request.session.usuario_rol == 3 %}
+                    <div class="card-footer bg-light border-0 px-3 py-2.5 text-center">
+                        <small class="text-danger fw-bold d-block mb-2 font-monospace" style="font-size: 0.75rem;">⚙️ Moderación Global</small>
+                        <div class="btn-group btn-group-sm w-100" role="group">
+                            <a href="#" class="btn border-0 text-dark px-2.5" style="background-color: #fff3cd; color: #856404 !important; font-weight: 600; border-radius: 8px 0 0 8px;"><i class="bi bi-pencil-square me-1"></i> Editar</a>
+                            <a href="#" class="btn border-0 text-dark px-2.5" style="background-color: #f8d7da; color: #721c24 !important; font-weight: 600; border-radius: 0 8px 8px 0;"><i class="bi bi-trash-fill me-1"></i> Eliminar</a>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+            {% elif not cuidados and raza %}
+            <div class="col-12 text-center py-3">
+                <div class="alert alert-light border shadow-sm rounded-4 text-muted">
+                    <i class="bi bi-info-circle me-1"></i> No hay fichas técnicas registradas aún para {{ raza.nombre_raza }}.
+                </div>
+            </div>
+            {% endif %}
+
+        {% elif query %}
+            <div class="col-12 text-center py-4">
+                <div class="card p-5 border-0 shadow-sm bg-white" style="border-radius: 30px; border: 1px solid rgba(111, 66, 193, 0.08) !important;">
+                    <div class="fs-1 text-muted mb-2"><i class="bi bi-patch-question"></i></div>
+                    <h3 class="fw-bold mb-2" style="color: #4a2874;">No encontramos la raza "{{ query }}"</h3>
+                    <p class="text-muted mb-0">Asegúrate de que el nombre esté bien escrito o intenta buscando en inglés (ej: German Shepherd, Siames, Pug).</p>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="text-center mt-5">
+        <a href="{% url 'index' %}" class="fw-bold text-decoration-none btn btn-link small" style="color: #6f42c1;">
+            <i class="bi bi-arrow-left"></i> Volver a la página principal
+        </a>
+    </div>
+</div>
+
+<style>
+    .card-hover-effect:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 20px rgba(111, 66, 193, 0.1) !important;
+    }
+</style>
+{% endblock %}

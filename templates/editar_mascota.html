@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card border-0 shadow-sm p-4 p-md-5" style="border-radius: 32px; background: #ffffff; border: 1px solid rgba(111, 66, 193, 0.08) !important;">
+                
+                <div class="text-center mb-5">
+                    <div class="icon-box-purple mb-3" style="background: #f1ebfa; width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto; color: #6f42c1;">
+                        <i class="bi bi-pencil-square fs-1"></i>
+                    </div>
+                    <h2 class="fw-bold" style="color: #4a2874; letter-spacing: -0.5px;">Editar Mascota</h2>
+                    <p class="text-muted small">Actualiza las fichas operativas del refugio en tiempo real</p>
+                    <div style="background: #f4acd2; height: 4px; width: 60px; margin: 0 auto; border-radius: 10px;"></div>
+                </div>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <h4 class="fw-bold mb-4 pb-2 border-bottom border-light" style="color: #6f42c1; font-size: 1.1rem;">
+                        <i class="bi bi-sliders me-1"></i> Parámetros de Registro
+                    </h4>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-uppercase" style="color: #4a2874; letter-spacing: 0.5px;">Nombre</label>
+                        <input type="text" name="nombre" class="form-control border-0 py-2.5 px-3 shadow-none" value="{{ mascota.nombre }}" style="border-radius: 15px; background: #f8f5f9; color: #2b2f33;" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-uppercase" style="color: #4a2874; letter-spacing: 0.5px;">Fecha de nacimiento</label>
+                        <input type="date" name="fecha_nacimiento" class="form-control border-0 py-2.5 px-3 shadow-none" value="{{ mascota.fecha_nacimiento|date:'Y-m-d' }}" style="border-radius: 15px; background: #f8f5f9; color: #2b2f33;" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-uppercase" style="color: #4a2874; letter-spacing: 0.5px;">Raza</label>
+                        <select name="fk_raza" class="form-select border-0 py-2.5 px-3 shadow-none" style="border-radius: 15px; background: #f8f5f9; color: #475569;">
+                            <option value="">Sin raza definida</option>
+                            {% for raza in razas %}
+                            <option value="{{ raza.id_raza }}" {% if mascota.fk_raza and mascota.fk_raza.id_raza == raza.id_raza %}selected{% endif %}>
+                                {{ raza.nombre_raza }} ({{ raza.especie }})
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-uppercase" style="color: #4a2874; letter-spacing: 0.5px;">Categoría</label>
+                        <select name="categoria" class="form-select border-0 py-2.5 px-3 shadow-none" style="border-radius: 15px; background: #f8f5f9; color: #475569;" required>
+                            <option value="Adopción" {% if mascota.categoria == 'Adopción' %}selected{% endif %}>Adopción</option>
+                            <option value="Rescate" {% if mascota.categoria == 'Rescate' %}selected{% endif %}>Rescate</option>
+                            <option value="Tránsito" {% if mascota.categoria == 'Tránsito' %}selected{% endif %}>Tránsito</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-uppercase" style="color: #4a2874; letter-spacing: 0.5px;">Estado de salud</label>
+                        <input type="text" name="estado_salud" class="form-control border-0 py-2.5 px-3 shadow-none" value="{{ mascota.estado_salud }}" style="border-radius: 15px; background: #f8f5f9; color: #2b2f33;">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-uppercase" style="color: #4a2874; letter-spacing: 0.5px;">Comportamiento</label>
+                        <input type="text" name="comportamiento" class="form-control border-0 py-2.5 px-3 shadow-none" value="{{ mascota.comportamiento }}" style="border-radius: 15px; background: #f8f5f9; color: #2b2f33;">
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold text-uppercase" style="color: #4a2874; letter-spacing: 0.5px;">Descripción</label>
+                        <textarea name="descripcion" class="form-control border-0 py-2.5 px-3 shadow-none" rows="4" style="border-radius: 18px; background: #f8f5f9; color: #2b2f33; resize: none;" required>{{ mascota.descripcion }}</textarea>
+                    </div>
+
+                    <div class="row g-2 mt-2">
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-lg w-100 shadow-sm text-white" style="background-color: #20c997; border-radius: 50px; font-weight: 700; border: none; transition: all 0.3s ease;" onmouseover="this.style.backgroundColor='#1ba87e'; this.style.transform='translateY(-1px)'" onmouseout="this.style.backgroundColor='#20c997'; this.style.transform='translateY(0px)'">
+                                <i class="bi bi-check-circle-fill me-1"></i> Guardar Cambios
+                            </button>
+                        </div>
+                        <div class="col-12 text-center mt-3">
+                            <a href="{% url 'lista_adopciones' %}" class="text-muted small text-decoration-none fw-semibold">
+                                Cancelar y Volver
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

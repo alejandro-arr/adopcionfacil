@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5 mb-5 d-flex justify-content-center">
+    <div class="card border-0 shadow-sm p-4 p-md-5" style="border-radius: 32px; width: 100%; max-width: 750px; background: #ffffff; border: 1px solid rgba(111, 66, 193, 0.08) !important;">
+        
+        <div class="text-center mb-5">
+            <div class="icon-box-pink mb-3" style="background: #fdebf3; width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto; color: #d63384;">
+                <i class="bi bi-stars fs-1"></i>
+            </div>
+            <h2 class="fw-bold" style="color: #4a2874; letter-spacing: -0.5px;">Únete a la Comunidad</h2>
+            <p class="text-muted small">Crea tu perfil en Adopción Fácil y ayúdanos a cuidar patitas</p>
+            <div style="background: #f4acd2; height: 4px; width: 60px; margin: 0 auto; border-radius: 10px;"></div>
+        </div>
+
+        <form method="POST" class="row g-3">
+            {% csrf_token %}
+            
+            <div class="col-12 mt-2">
+                <h5 class="fw-bold mb-3 pb-2 border-bottom border-light" style="color: #6f42c1; font-size: 1.1rem;">
+                    <i class="bi bi-person-fill me-1"></i> Datos Personales
+                </h5>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label small fw-bold text-uppercase" style="color: #6f42c1; letter-spacing: 0.5px;">Nombre Completo</label>
+                <input type="text" name="nombre" class="form-control border-0 py-2.5 px-3 shadow-none" placeholder="Ej: Javier Martínez" style="border-radius: 15px; background: #f8f5f9;" required>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label small fw-bold text-uppercase" style="color: #6f42c1; letter-spacing: 0.5px;">Teléfono de contacto</label>
+                <input type="text" name="telefono" class="form-control border-0 py-2.5 px-3 shadow-none" placeholder="Ej: +56 9 1234 5678" style="border-radius: 15px; background: #f8f5f9;" required>
+            </div>
+
+            <div class="col-12">
+                <label class="form-label small fw-bold text-uppercase" style="color: #6f42c1; letter-spacing: 0.5px;">Correo Electrónico</label>
+                <input type="email" name="email" class="form-control border-0 py-2.5 px-3 shadow-none" placeholder="nombre@correo.com" style="border-radius: 15px; background: #f8f5f9;" required>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label small fw-bold text-uppercase" style="color: #6f42c1; letter-spacing: 0.5px;">Crear Contraseña</label>
+                <input type="password" name="password" class="form-control border-0 py-2.5 px-3 shadow-none" placeholder="••••••••" style="border-radius: 15px; background: #f8f5f9;" required>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label small fw-bold text-uppercase" style="color: #6f42c1; letter-spacing: 0.5px;">Confirmar Contraseña</label>
+                <input type="password" name="confirm_password" class="form-control border-0 py-2.5 px-3 shadow-none" placeholder="••••••••" style="border-radius: 15px; background: #f8f5f9;" required>
+            </div>
+
+            <div class="col-12 mt-4">
+                <h5 class="fw-bold mb-3 pb-2 border-bottom border-light" style="color: #6f42c1; font-size: 1.1rem;">
+                    <i class="bi bi-heart-fill me-1"></i> Tipo de Solicitud
+                </h5>
+            </div>
+
+            <div class="col-12">
+                <label class="form-label small fw-bold text-uppercase" style="color: #6f42c1; letter-spacing: 0.5px;">¿Cuál es tu intención?</label>
+                <select name="intencion" class="form-select border-0 py-2.5 px-3 shadow-none" id="tipoRegistro" style="border-radius: 15px; background: #f8f5f9; color: #475569;" required>
+                    <option value="1">Quiero Adoptar (Busco una mascota)</option>
+                    <option value="2">Quiero Dar en adopción (Soy rescatista/dueño)</option>
+                </select>
+            </div>
+
+            <div class="col-12">
+                <label class="form-label small fw-bold text-uppercase" style="color: #6f42c1; letter-spacing: 0.5px;">Detalles adicionales</label>
+                <textarea name="detalles" class="form-control border-0 py-2.5 px-3 shadow-none" rows="3" placeholder="Si vas a ADOPTAR: Cuéntanos sobre tu espacio y tiempo.&#10;Si vas a DAR: Cuéntanos especie, edad y salud de la mascota." style="border-radius: 15px; background: #f8f5f9; resize: none;"></textarea>
+            </div>
+
+            {% if error %}
+                <div class="col-12 mt-3">
+                    <div class="alert alert-danger py-2 border-0 small text-center" style="border-radius: 12px; background-color: #fee2e2; color: #991b1b;">
+                        <i class="bi bi-exclamation-circle-fill me-1"></i> {{ error }}
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="col-12 mt-3">
+                <div class="form-check d-flex align-items-center gap-2">
+                    <input class="form-check-input mt-0 shadow-none" type="checkbox" value="" id="terminos" style="cursor: pointer;" required>
+                    <label class="form-check-label small text-muted" for="terminos" style="cursor: pointer;">
+                        Me comprometo solemnemente a fomentar la <span class="fw-bold" style="color: #6f42c1;">tenencia responsable</span>.
+                    </label>
+                </div>
+            </div>
+
+            <div class="col-12 mt-4">
+                <button type="submit" class="btn btn-lg w-100 shadow-sm" style="background-color: #f4acd2; color: #4a2874; border-radius: 50px; font-weight: 700; border: none; transition: all 0.3s ease;" onmouseover="this.style.backgroundColor='#e599c0'; this.style.transform='translateY(-1px)'" onmouseout="this.style.backgroundColor='#f4acd2'; this.style.transform='translateY(0px)'">
+                    Crear mi Cuenta con Amor
+                </button>
+            </div>
+        </form>
+
+        <div class="text-center mt-4 pt-3 border-top border-light">
+            <p class="small text-muted mb-2">¿Ya eres parte de la comunidad? 
+                <a href="{% url 'login' %}" class="fw-bold text-decoration-none ms-1" style="color: #6f42c1;">Inicia sesión aquí</a>
+            </p>
+            <a href="{% url 'index' %}" class="text-muted small text-decoration-none d-inline-block mt-2">
+                <i class="bi bi-arrow-left"></i> Volver al inicio
+            </a>
+        </div>
+
+    </div>
+</div>
+{% endblock %} ```
+
+---
+
+### 🏃‍♂️ ¿Qué hacer ahora?
+1. Guarda los cambios en VS Code con `Ctrl + S`.
+2. Vuelve a recargar tu navegador (`http://127.0.0.1:8000/registro/`).
+
+¡Listo! Con esa pequeña corrección en el cierre del bloque, tu pantalla cargará de inmediato de forma fluida e impecable. ¡Ya estás al 100% para lucirte! 🐾🚀

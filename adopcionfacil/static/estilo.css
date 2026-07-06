@@ -1,0 +1,85 @@
+/* Paleta de Colores Adopción Fácil */
+:root {
+    --af-purple: #6f42c1;
+    --af-green: #20c997;
+    --af-dark: #4b1a61;
+    --af-light: #f8f9fa;
+    --af-pink: #f4acd2; /* El rosa que querías */
+}
+
+/* Tipografía Moderna */
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--af-light);
+    color: #333;
+}
+
+/* Navbar Personalizado */
+.navbar-af {
+    background: #4a2874 !important; /* Púrpura oscuro */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* --- BOTONES DEL NAVBAR --- */
+.btn-nav-register {
+    background-color: var(--af-pink) !important; /* Rosa */
+    color: var(--af-dark) !important; /* Texto púrpura oscuro */
+    border-radius: 50px !important;
+    padding: 8px 20px !important;
+    font-weight: 700;
+    border: none !important;
+    width: auto !important; /* El botón se ajusta al texto */
+    transition: 0.3s;
+}
+
+.btn-nav-register:hover {
+    background-color: #f8bbd0 !important; /* Rosa más claro al pasar mouse */
+    color: var(--af-dark) !important;
+}
+
+/* --- BOTONES DE FORMULARIOS (LOGIN/REGISTRO) --- */
+.btn-af-green {
+    background-color: var(--af-green) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 50px !important;
+    padding: 12px 25px !important;
+    font-weight: 700;
+    width: 100% !important; /* Ocupa todo el ancho */
+    transition: all 0.3s ease;
+}
+
+.btn-af-green:hover {
+    background-color: #1ba87e !important;
+    transform: translateY(-2px);
+}
+
+/* --- ESTILOS PARA FORMULARIOS --- */
+.card-af {
+    background: #ffffff !important;
+    border-radius: 25px !important;
+    border: none !important;
+    box-shadow: 0 10px 30px rgba(75, 26, 97, 0.1) !important;
+    padding: 2rem;
+}
+
+.auth-title {
+    color: var(--af-dark) !important;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.form-control-af {
+    border-radius: 12px !important;
+    border: 2px solid #eee !important;
+    padding: 10px 15px !important;
+}
+
+.form-control-af:focus {
+    border-color: var(--af-green) !important;
+    box-shadow: 0 0 0 0.25rem rgba(32, 201, 151, 0.15) !important;
+}
+
+/* --- UTILIDADES --- */
+.text-af-purple { color: var(--af-purple) !important; }

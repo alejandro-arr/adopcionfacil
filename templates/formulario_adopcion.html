@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-4 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-9">
+            <div class="card border-0 shadow-sm overflow-hidden" style="border-radius: 35px; border: 1px solid rgba(111, 66, 193, 0.08) !important;">
+                
+                <div class="p-4 text-white text-center" style="background: linear-gradient(135deg, #6f42c1 0%, #4a2874 100%);">
+                    <h2 class="fw-bold mb-1" style="letter-spacing: -0.5px;">Acuerdo de Adopción Responsable</h2>
+                    <p class="opacity-75 mb-0 small">Solicitud de postulación para: <strong class="text-white">{{ mascota.nombre }}</strong></p>
+                </div>
+                
+                <div class="card-body p-4 p-md-5 bg-white">
+                    <form action="{% url 'procesar_adopcion' mascota.id_mascota %}" method="POST">
+                        {% csrf_token %}
+                        
+                        <h4 class="fw-bold mb-4 pb-2 border-bottom border-light" style="color: #6f42c1; font-size: 1.2rem;">
+                            <i class="bi bi-person-badge-fill me-1"></i> 1. Identificación del Solicitante
+                        </h4>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-uppercase" style="color: #4a2874; letter-spacing: 0.5px;">Nombre Completo</label>
+                                <input type="text" name="nombre_completo" class="form-control border-0 py-2.5 px-3 shadow-none" value="{{ request.session.usuario_nombre }}" style="border-radius: 15px; background: #f8f5f9; color: #2b2f33;" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-uppercase" style="color: #4a2874; letter-spacing: 0.5px;">RUT</label>
+                                <input type="text" name="rut" class="form-control border-0 py-2.5 px-3 shadow-none" placeholder="12.345.678-9" style="border-radius: 15px; background: #f8f5f9; color: #2b2f33;" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-uppercase" style="color: #4a2874; letter-spacing: 0.5px;">Teléfono (WhatsApp)</label>
+                                <input type="tel" name="telefono" class="form-control border-0 py-2.5 px-3 shadow-none" placeholder="+56 9..." style="border-radius: 15px; background: #f8f5f9; color: #2b2f33;" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-uppercase" style="color: #4a2874; letter-spacing: 0.5px;">Ocupación / Profesión</label>
+                                <input type="text" name="ocupacion" class="form-control border-0 py-2.5 px-3 shadow-none" style="border-radius: 15px; background: #f8f5f9; color: #2b2f33;" required>
+                            </div>
+                        </div>
+
+                        <h4 class="fw-bold mb-4 pb-2 border-bottom border-light" style="color: #6f42c1; font-size: 1.2rem;">
+                            <i class="bi bi-house-heart-fill me-1"></i> 2. Entorno y Convivencia
+                        </h4>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-uppercase" style="color: #4a2874; letter-spacing: 0.5px;">¿Vive con niños?</label>
+                                <select name="vive_con_niños" class="form-select border-0 py-2.5 px-3 shadow-none" style="border-radius: 15px; background: #f8f5f9; color: #475569;">
+                                    <option value="No">No</option>
+                                    <option value="Menores 5">Sí, menores de 5 años</option>
+                                    <option value="Mayores 5">Sí, mayores de 5 años</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-uppercase" style="color: #4a2874; letter-spacing: 0.5px;">¿Tiene otras mascotas?</label>
+                                <select name="otras_mascotas" class="form-select border-0 py-2.5 px-3 shadow-none" style="border-radius: 15px; background: #f8f5f9; color: #475569;">
+                                    <option value="Ninguna">No, sería la primera</option>
+                                    <option value="Perros">Sí, perros</option>
+                                    <option value="Gatos">Sí, gatos</option>
+                                    <option value="Otros">Sí, otras especies</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-bold text-uppercase" style="color: #4a2874; letter-spacing: 0.5px;">Descripción del cierre perimetral</label>
+                                <textarea name="cierre_perimetral" class="form-control border-0 py-2.5 px-3 shadow-none" rows="2" placeholder="Ej: Malla de 2 metros de altura, pandereta sólida perimetral, patio cerrado..." style="border-radius: 15px; background: #f8f5f9; color: #2b2f33; resize: none;"></textarea>
+                            </div>
+                        </div>
+
+                        <h4 class="fw-bold mb-4 pb-2 border-bottom border-light" style="color: #6f42c1; font-size: 1.2rem;">
+                            <i class="bi bi-shield-check-fill me-1"></i> 3. Protocolo de Confianza
+                        </h4>
+                        
+                        <div class="mb-4 ps-2">
+                            <label class="form-label small fw-bold text-uppercase d-block mb-2" style="color: #4a2874; letter-spacing: 0.5px;">¿Acepta visitas de seguimiento?</label>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="acepta_seguimiento" value="Si" id="seg1" checked style="cursor: pointer;">
+                                <label class="form-check-label small text-secondary" for="seg1" style="cursor: pointer;">Sí, totalmente de acuerdo con la supervisión remota o presencial.</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="acepta_seguimiento" value="No" id="seg2" style="cursor: pointer;">
+                                <label class="form-check-label small text-secondary" for="seg2" style="cursor: pointer;">No, prefiero mantener absoluta privacidad.</label>
+                            </div>
+                        </div>
+
+                        <div class="p-4 mb-4" style="background-color: #fdf2f8; border-radius: 22px; border: 1px dashed rgba(214, 51, 132, 0.25);">
+                            <label class="form-label small fw-bold text-uppercase d-block" style="color: #d63384; letter-spacing: 0.5px;">Situación de Emergencia Médica</label>
+                            <p class="small text-muted mb-3">¿Qué haría usted si la mascota se enferma de gravedad y requiere un gasto médico imprevisto?</p>
+                            <textarea name="emergencia_medica" class="form-control border-0 py-2.5 px-3 shadow-none" rows="3" placeholder="Ej: Cuento con un fondo de reserva para emergencias / Lo llevaría a la veterinaria comunal de inmediato..." style="border-radius: 15px; background: #ffffff; color: #2b2f33; resize: none;" required></textarea>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-lg w-100 shadow-sm text-white fw-bold py-2.5" style="background-color: #20c997; border-radius: 50px; border: none; transition: all 0.3s ease; font-size: 1.05rem;" onmouseover="this.style.backgroundColor='#1ba87e'; this.style.transform='translateY(-1px)'" onmouseout="this.style.backgroundColor='#20c997'; this.style.transform='translateY(0px)'">
+                                Enviar Solicitud para Evaluación 🐾
+                            </button>
+                            <div class="mt-3">
+                                <a href="{% url 'lista_adopciones' %}" class="text-muted small text-decoration-none fw-semibold">
+                                    Cancelar y Volver al Catálogo
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

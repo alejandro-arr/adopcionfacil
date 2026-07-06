@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="fw-bold" style="color: var(--af-dark);">❤️ Mis Mascotas Favoritas</h2>
+        <p class="text-muted">Aquí están guardadas las mascotas que más te han gustado (guardadas en tu Sesión actual).</p>
+    </div>
+</div>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for mascota in mascotas %}
+    <div class="col">
+        <div class="card h-100 shadow-sm border-0" style="border-radius: 15px; overflow: hidden;">
+            {% if mascota.foto %}
+                <img src="{{ mascota.foto.url }}" class="card-img-top" alt="{{ mascota.nombre }}" style="height: 250px; object-fit: cover;">
+            {% else %}
+                <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 250px;">
+                    <span class="text-muted">Sin foto</span>
+                </div>
+            {% endif %}
+            <div class="card-body position-relative">
+                <span class="badge bg-primary position-absolute top-0 end-0 m-3">{{ mascota.categoria }}</span>
+                <h5 class="card-title fw-bold fs-4">{{ mascota.nombre }}</h5>
+                <p class="card-text text-muted mb-2"><strong>Raza:</strong> {{ mascota.fk_raza.nombre_raza }}</p>
+                <p class="card-text">{{ mascota.descripcion|truncatechars:80 }}</p>
+                
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <a href="{% url 'ir_a_formulario' mascota.id_mascota %}" class="btn text-white w-50 me-2" style="background-color: var(--af-dark); border-radius: 20px;">
+                        Adoptar
+                    </a>
+                    <a href="{% url 'eliminar_favorito' mascota.id_mascota %}" class="btn btn-outline-danger w-50" style="border-radius: 20px;">
+                        💔 Quitar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-info border-0 shadow-sm text-center py-5">
+            <h4 class="alert-heading">No tienes favoritos aún 😢</h4>
+            <p>Ve al catálogo de mascotas y guarda en sesión a las que más te gusten.</p>
+            <a href="{% url 'lista_adopciones' %}" class="btn btn-primary mt-3 rounded-pill px-4">Ver Mascotas</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

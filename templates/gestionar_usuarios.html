@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4 mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom border-light">
+        <div>
+            <h1 class="fw-bold h2 mb-1" style="color: #4a2874; letter-spacing: -0.5px;">Gestión General de Usuarios</h1>
+            <p class="text-muted small mb-0">Auditoría, control de acceso y administración de Pudahuel</p>
+        </div>
+        <a href="{% url 'panel_admin' %}" class="btn btn-sm rounded-pill px-3 shadow-none text-muted border" style="background: #ffffff; font-weight: 600;">
+            ⬅️ Volver al Panel
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm p-4 bg-white" style="border-radius: 30px; border: 1px solid rgba(111, 66, 193, 0.08) !important;">
+        <h5 class="mb-4 fw-bold" style="color: #6f42c1;">👥 Cuentas Registradas</h5>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr style="background-color: #f1ebfa; color: #4a2874; font-size: 0.85rem;" class="text-uppercase fw-bold">
+                        <th class="ps-3">ID</th>
+                        <th>Nombre</th>
+                        <th>Correo</th>
+                        <th>Rol</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for usu in usuarios %}
+                    <tr style="border-bottom: 1px solid #f8f5f9;">
+                        <td class="ps-3"><span class="badge" style="background: #f1ebfa; color: #4a2874; padding: 6px 10px; border-radius: 8px;">#{{ usu.id_usuario }}</span></td>
+                        <td><strong style="color: #2b2f33;">{{ usu.nombre_completo }}</strong></td>
+                        <td class="text-secondary small font-monospace">{{ usu.correo }}</td>
+                        <td>
+                            {% if usu.fk_rol.id_rol == 3 %}
+                                <span class="badge rounded-pill" style="background-color: #fdebf3; color: #d63384; border: 1px solid #fdebf3;">👑 Administrador</span>
+                            {% elif usu.fk_rol.id_rol == 2 %}
+                                <span class="badge rounded-pill" style="background-color: #e6f4ea; color: #137333;">🏠 Fundación</span>
+                            {% else %}
+                                <span class="badge rounded-pill bg-light text-muted">🐾 Adoptante</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-center">
+                            {% if usu.id_usuario != request.session.usuario_id %}
+                            <div class="d-flex gap-2 justify-content-center">
+                                <a href="{% url 'cambiar_rol_usuario' usu.id_usuario %}" 
+                                   class="btn btn-sm px-3" 
+                                   style="background-color: #f1ebfa; color: #6f42c1; border-radius: 10px; font-weight: 600;">
+                                   👑 Cambiar Rol
+                                </a>
+                                <a href="{% url 'eliminar_usuario' usu.id_usuario %}" 
+                                   class="btn btn-sm px-3" 
+                                   style="background-color: #f8d7da; color: #721c24; border-radius: 10px; font-weight: 600;"
+                                   onclick="return confirm('¿Seguro que deseas eliminar a este usuario?');">
+                                   ❌ Borrar
+                                </a>
+                            </div>
+                            {% else %}
+                                <span class="text-muted small bg-light px-3 py-1 rounded-pill">Cuenta Activa</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

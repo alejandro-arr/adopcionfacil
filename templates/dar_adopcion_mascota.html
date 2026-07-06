@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="py-4">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h1 class="fw-bold display-5 mb-1" style="color: #4a2874; letter-spacing: -0.5px;">Dar en Adopción una Mascota</h1>
+            <p class="text-muted small">Completa la información de la mascota para que pueda encontrar un nuevo hogar responsable.</p>
+            <div style="background: #f4acd2; height: 4px; width: 60px; margin: 10px auto; border-radius: 10px;"></div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-5">
+                <div class="card border-0 shadow-sm p-2 h-100" style="border-radius: 30px; background: #ffffff; border: 1px solid rgba(111, 66, 193, 0.08) !important;">
+                    <div class="card-body p-4">
+                        <h4 class="fw-bold mb-3" style="color: #4a2874;"><i class="bi bi-shield-heart me-2" style="color: #6f42c1;"></i>Antes de publicar</h4>
+                        <p class="text-muted small mb-4">Registra la información básica de la mascota que necesita adopción para conectar con la comunidad.</p>
+
+                        <div class="p-3.5 mb-4" style="background-color: #f1ebfa; border-radius: 20px;">
+                            <h5 class="fw-bold mb-3 small text-uppercase tracking-wide" style="color: #4a2874; letter-spacing: 0.5px;">Información recomendada</h5>
+                            <ul class="list-unstyled mb-0 d-flex flex-column gap-2.5 small" style="color: #2b2f33;">
+                                <li><i class="bi bi-check2-circle text-success me-2 fw-bold"></i> Nombre y fecha de nacimiento estimada.</li>
+                                <li><i class="bi bi-check2-circle text-success me-2 fw-bold"></i> Estado de salud y vacunas al día.</li>
+                                <li><i class="bi bi-check2-circle text-success me-2 fw-bold"></i> Carácter, comportamiento o nivel de energía.</li>
+                                <li><i class="bi bi-check2-circle text-success me-2 fw-bold"></i> Raza (puedes dejarlo como Mestizo).</li>
+                            </ul>
+                        </div>
+
+                        <div class="alert border-0 py-3 small mb-0" style="border-radius: 20px; background-color: #fff8e6; color: #856404; border-left: 4px solid #ffb020 !important;">
+                            <strong class="d-block mb-1"><i class="bi bi-exclamation-triangle-fill me-1"></i> Importante:</strong> 
+                            La información debe ser clara, sincera y real para asegurar una adopción responsable en la comuna.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="card border-0 shadow-sm p-3" style="border-radius: 32px; background: #ffffff; border: 1px solid rgba(111, 66, 193, 0.08) !important;">
+                    <div class="card-body p-4">
+
+                        <form method="POST" action="{% url 'dar_en_adopcion' %}" enctype="multipart/form-data">
+                            {% csrf_token %}
+
+                            <h4 class="fw-bold mb-4 pb-2 border-bottom border-light" style="color: #6f42c1; font-size: 1.2rem;">
+                                <i class="bi bi-card-list me-1"></i> Datos de la Mascota
+                            </h4>
+
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold text-uppercase" style="color: #4a2874; letter-spacing: 0.5px;">Nombre de la mascota</label>
+                                    <input type="text" name="nombre" class="form-control border-0 py-2.5 px-3 shadow-none" placeholder="Ej: Luna" style="border-radius: 15px; background: #f8f5f9; color: #2b2f33;" required>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold text-uppercase" style="color: #4a2874; letter-spacing: 0.5px;">Fecha de nacimiento</label>
+                                    <input type="date" name="fecha_nacimiento" class="form-control border-0 py-2.5 px-3 shadow-none" style="border-radius: 15px; background: #f8f5f9; color: #2b2f33;">
+                                </div>
+                            </div>
+
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold text-uppercase" style="color: #4a2874; letter-spacing: 0.5px;">Raza</label>
+                                    <select name="fk_raza" id="raza_select" class="form-select border-0 py-2.5 px-3 shadow-none" style="border-radius: 15px; background: #f8f5f9; color: #475569;" required>
+                                        <option value="">Seleccione una raza...</option>
+                                        {% for raza in razas %}
+                                            <option value="{{ raza.id_raza }}" data-especie="{{ raza.especie }}">{{ raza.nombre_raza }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold text-uppercase" style="color: #4a2874; letter-spacing: 0.5px;">Categoría</label>
+                                    <select name="categoria" id="categoria_select" class="form-select border-0 py-2.5 px-3 shadow-none" style="border-radius: 15px; background: #f8f5f9; color: #475569;" required>
+                                        <option value="Perro">Perro</option>
+                                        <option value="Gato">Gato</option>
+                                        <option value="Otro">Otro</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold text-uppercase" style="color: #4a2874; letter-spacing: 0.5px;">Descripción</label>
+                                <textarea name="descripcion" class="form-control border-0 py-2.5 px-3 shadow-none" rows="3" placeholder="Cuéntanos su historia, qué le gusta hacer, cómo se lleva con otros animales..." style="border-radius: 18px; background: #f8f5f9; color: #2b2f33; resize: none;" required></textarea>
+                            </div>
+
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold text-uppercase" style="color: #4a2874; letter-spacing: 0.5px;">Estado de salud</label>
+                                    <input type="text" name="estado_salud" class="form-control border-0 py-2.5 px-3 shadow-none" placeholder="Ej: Vacunada, esterilizada, sana" style="border-radius: 15px; background: #f8f5f9; color: #2b2f33;">
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold text-uppercase" style="color: #4a2874; letter-spacing: 0.5px;">Comportamiento</label>
+                                    <input type="text" name="comportamiento" class="form-control border-0 py-2.5 px-3 shadow-none" placeholder="Ej: Muy juguetona, sociable, miedosa" style="border-radius: 15px; background: #f8f5f9; color: #2b2f33;">
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label small fw-bold text-uppercase" style="color: #4a2874; letter-spacing: 0.5px;">Fotografía Clara</label>
+                                <input type="file" name="foto" accept="image/*" class="form-control border-0 py-2 px-3 shadow-none" style="border-radius: 15px; background: #f8f5f9; color: #475569;">
+                            </div>
+
+                            {% if error %}
+                            <div class="alert alert-danger py-2 border-0 small text-center mb-3" style="border-radius: 12px; background-color: #fee2e2; color: #991b1b;">
+                                <i class="bi bi-exclamation-circle-fill me-1"></i> {{ error }}
+                            </div>
+                            {% endif %}
+
+                            <div class="text-center mt-2">
+                                <button type="submit" class="btn btn-lg w-100 shadow-sm text-white" style="background-color: #6f42c1; border-radius: 50px; font-weight: 700; border: none; transition: all 0.3s ease;" onmouseover="this.style.backgroundColor='#5a32a3'; this.style.transform='translateY(-1px)'" onmouseout="this.style.backgroundColor='#6f42c1'; this.style.transform='translateY(0px)'">
+                                    <i class="bi bi-cloud-arrow-up-fill me-1"></i> Publicar Mascota en el Refugio
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const categoriaSelect = document.getElementById('categoria_select');
+    const razaSelect = document.getElementById('raza_select');
+    // Guardamos todas las opciones originales
+    const allOptions = Array.from(razaSelect.options);
+
+    function updateRazas() {
+        const categoriaSeleccionada = categoriaSelect.value;
+        const razaActual = razaSelect.value; // Guardar raza actualmente seleccionada por si coincide
+        
+        // Limpiar el select de razas
+        razaSelect.innerHTML = '';
+        
+        // Volver a agregar la opción por defecto (índice 0)
+        razaSelect.appendChild(allOptions[0]);
+
+        // Filtrar y agregar solo las opciones que coinciden con la categoría
+        let foundMatch = false;
+        for (let i = 1; i < allOptions.length; i++) {
+            const option = allOptions[i];
+            if (option.getAttribute('data-especie') === categoriaSeleccionada) {
+                razaSelect.appendChild(option);
+                // Si la raza que estaba seleccionada sigue siendo válida, la marcamos
+                if (option.value === razaActual) {
+                    option.selected = true;
+                    foundMatch = true;
+                }
+            }
+        }
+        
+        // Si la raza seleccionada ya no es válida para esta categoría, volver a la opción por defecto
+        if (!foundMatch) {
+            razaSelect.value = "";
+        }
+    }
+
+    // Escuchar cambios en el select de categoría
+    categoriaSelect.addEventListener('change', updateRazas);
+    
+    // Ejecutar al cargar la página para aplicar el filtro inicial
+    updateRazas();
+});
+</script>
+
+{% endblock %}

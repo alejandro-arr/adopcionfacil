@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4 mb-5">
+    <div class="mb-4 pb-2 border-bottom border-light">
+        <h1 class="fw-bold h2 mb-1" style="color: #4a2874; letter-spacing: -0.5px;">Solicitudes para mis Mascotas</h1>
+        <p class="text-muted small mb-0">Gestiona y evalúa las postulaciones de adopción que han recibido tus animales publicados</p>
+    </div>
+
+    <div class="card border-0 shadow-sm p-4 bg-white" style="border-radius: 30px; border: 1px solid rgba(111, 66, 193, 0.08) !important;">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr style="background-color: #f1ebfa; color: #4a2874; font-size: 0.85rem;" class="text-uppercase fw-bold">
+                        <th style="width: 25%; border-radius: 15px 0 0 15px;" class="ps-3">Mascota</th>
+                        <th style="width: 30%;">Postulante</th>
+                        <th style="width: 25%;">Estado Actual</th>
+                        <th style="width: 20%; text-align: center; border-radius: 0 15px 15px 0;">Acciones de Resolución</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in solicitudes %}
+                    <tr style="border-bottom: 1px solid #f8f5f9;">
+                        <td class="ps-3 py-3">
+                            <strong style="color: #4a2874; font-size: 1.05rem;">{{ s.fk_mascota.nombre }}</strong>
+                            <br><small class="badge px-2 py-0.5 mt-1 rounded-pill text-muted" style="background: #f8f5f9; font-size: 0.7rem;">{{ s.fk_mascota.categoria }}</small>
+                        </td>
+                        
+                        <td>
+                            <span class="fw-semibold text-dark">{{ s.fk_usuario.nombre_completo }}</span>
+                            <br><small class="text-muted font-monospace" style="font-size: 0.8rem;"><i class="bi bi-whatsapp me-1"></i>{{ s.telefono }}</small>
+                        </td>
+                        
+                        <td>
+                            {% if s.estado == 'PENDIENTE' %}
+                                <span class="badge px-3 py-1.5 rounded-pill" style="background-color: #fff8e6; color: #ffb020; font-weight: 700; border: 1px solid rgba(255, 176, 32, 0.15);">⏳ Pendiente</span>
+                            {% elif s.estado == 'APROBADO' %}
+                                <span class="badge px-3 py-1.5 rounded-pill" style="background-color: #e6f9f3; color: #20c997; font-weight: 700; border: 1px solid rgba(32, 201, 151, 0.15);">✅ Aprobado</span>
+                            {% else %}
+                                <span class="badge px-3 py-1.5 rounded-pill" style="background-color: #fee2e2; color: #ef4444; font-weight: 700; border: 1px solid rgba(239, 68, 68, 0.12);">❌ Rechazado</span>
+                            {% endif %}
+                        </td>
+                        
+                        <td class="text-center">
+                            {% if s.estado == 'PENDIENTE' %}
+                            <div class="btn-group">
+                                <a href="{% url 'cambiar_estado' s.id_formulario 'APROBADO' %}" class="btn btn-light btn-sm border-0 shadow-none px-3 py-1.5 fw-bold" style="border-radius: 12px 0 0 12px; background-color: #e6f9f3; color: #1ba87e;" title="Aprobar Adopción">
+                                    Aprobar
+                                </a>
+                                <a href="{% url 'cambiar_estado' s.id_formulario 'RECHAZADO' %}" class="btn btn-light btn-sm border-0 shadow-none px-3 py-1.5 fw-bold" style="border-radius: 0 12px 12px 0; background-color: #fee2e2; color: #b91c1c;" title="Rechazar Postulación">
+                                    Rechazar
+                                </a>
+                            </div>
+                            {% else %}
+                                <span class="text-muted small font-monospace bg-light px-3 py-1.5 rounded-pill" style="font-size: 0.75rem;">
+                                    <i class="bi bi-check-all me-1"></i>Evaluado
+                                </span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="text-center text-muted py-5 bg-light-subtle" style="border-radius: 20px;">
+                            <i class="bi bi-inboxes d-block fs-1 text-muted mb-2 opacity-50"></i>
+                            <span class="fs-6 text-secondary d-block">Nadie ha postulado para tus mascotas aún.</span>
+                            <small class="text-muted">¡Pronto llegarán familias interesadas!</small>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
