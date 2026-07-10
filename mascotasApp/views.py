@@ -225,6 +225,53 @@ def obtener_datos_api_raza(query, especie=None):
 
     return datos_api
 
+def sincronizar_razas_con_api():
+    """
+    Sincroniza todas las razas oficiales desde The Dog API y The Cat API hacia la tabla
+    MySQL local (Raza). Trunca a 50 caracteres para cumplir con VARCHAR(50) en MySQL.
+    """
+    dog_api_key = os.environ.get('DOG_API_KEY', 'live_4TGjH3hzSQSZWTwVS9PC594Mqwod9tNKnBXjacftd7jzkzKAjd6HzyKoKBVwoTTd')
+    cat_api_key = os.environ.get('CAT_API_KEY', 'live_0pSJSxtCGfTiMBGuO0fbZKYvuuPIa5YTOg53fbidiZ9I4RgkwilzewdKDaryLx6H')
+
+    creados_perros, creados_gatos = 0, 0
+
+    # 1. Perros
+    headers_dog = {'x-api-key': dog_api_key} if dog_api_key else {}
+    try:
+        res_dog = requests.get("https://api.thedogapi.com/v1/breeds", headers=headers_dog, timeout=10)
+        if res_dog.status_code == 200:
+            for item in res_dog.json():
+                nombre = item.get('name', '').strip()
+                if nombre:
+                    nombre_limpio = nombre[:50].strip()
+                    if not Raza.objects.filter(nombre_raza__iexact=nombre_limpio).exists():
+                        Raza.objects.create(nombre_raza=nombre_limpio, especie='Perro')
+                        creados_perros += 1
+    except Exception:
+        pass
+
+    # 2. Gatos
+    headers_cat = {'x-api-key': cat_api_key} if cat_api_key else {}
+    try:
+        res_cat = requests.get("https://api.thecatapi.com/v1/breeds", headers=headers_cat, timeout=10)
+        if res_cat.status_code == 200:
+            for item in res_cat.json():
+                nombre = item.get('name', '').strip()
+                if nombre:
+                    nombre_limpio = nombre[:50].strip()
+                    if not Raza.objects.filter(nombre_raza__iexact=nombre_limpio).exists():
+                        Raza.objects.create(nombre_raza=nombre_limpio, especie='Gato')
+                        creados_gatos += 1
+    except Exception:
+        pass
+
+    return {
+        'creados_perros': creados_perros,
+        'creados_gatos': creados_gatos,
+        'total_creados': creados_perros + creados_gatos,
+        'total_bd': Raza.objects.count()
+    }
+
 # --- GUÍAS DE CUIDADO Y CATÁLOGO DE SALUD ---
 def guia_cuidados(request):
     """
