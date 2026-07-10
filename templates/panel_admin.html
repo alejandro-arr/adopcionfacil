@@ -80,6 +80,25 @@
                 </div>
             </div>
         </div>
+
+        <div class="col-md-12">
+            <div class="card card-girls shadow-sm p-4 mt-2">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-center">
+                    <div class="d-flex align-items-center mb-3 mb-md-0">
+                        <div class="icon-box-purple mb-0 me-3">🌐</div>
+                        <div>
+                            <h5 class="fw-bold text-dark mb-1">Sincronización de Razas API (MySQL)</h5>
+                            <p class="text-muted small mb-0">
+                                Importa y actualiza automáticamente el catálogo oficial de perros y gatos desde <strong>The Dog API</strong> y <strong>The Cat API</strong> a la tabla MySQL local (<code>raza</code>). Total en DB actual: <strong>{{ total_razas }} razas</strong>.
+                            </p>
+                        </div>
+                    </div>
+                    <a href="{% url 'sincronizar_razas_admin' %}" class="btn btn-girls-purple rounded-pill px-4 py-2 text-nowrap">
+                        ✨ Sincronizar con API
+                    </a>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 {% endblock %}

@@ -57,6 +57,7 @@ urlpatterns = [
     path('panel-admin/usuarios/', views.gestionar_usuarios, name='gestionar_usuarios'),
     path('panel-admin/mascotas/', views.gestionar_mascotas, name='gestionar_mascotas'),
     path('panel-admin/solicitudes/', views.gestionar_solicitudes, name='gestionar_solicitudes'),
+    path('panel-admin/sincronizar-razas/', views.sincronizar_razas_admin, name='sincronizar_razas_admin'),
     
     # --- RUTAS DE GESTIÓN CRUD DE USUARIOS EN XAMPP ---
     path('panel-admin/usuarios/eliminar/<int:id_usuario>/', views.eliminar_usuario, name='eliminar_usuario'),
@@ -67,7 +68,7 @@ urlpatterns = [
     path('alimentos/eliminar/<int:id_alimento>/', views.eliminar_alimento, name='eliminar_alimento'),
 
     # ==========================================================
-    #   ENDPOINTS API RESTFUL (DJANGO REST FRAMEWORK - EVALUACIÓN 4)
+    #   ENDPOINTS API RESTFUL (DJANGO REST FRAMEWORK 
     # ==========================================================
     path('api/v1/', include(router.urls)),
     path('api/v1/catalogo-externo/<str:especie>/', api_views.CatalogoRazasExternasView.as_view(), name='api_catalogo_externo'),

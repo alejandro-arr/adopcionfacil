@@ -378,7 +378,18 @@ def panel_admin(request):
         'total_mascotas': Mascota.objects.count(),
         'total_solicitudes': FormularioAdopcion.objects.count(),
         'total_alimentos': AlimentoSugerido.objects.count(),
+        'total_razas': Raza.objects.count(),
     })
+
+@login_required
+def sincronizar_razas_admin(request):
+    if not is_admin(request.user): return redirect('index')
+    res = sincronizar_razas_con_api()
+    messages.success(
+        request,
+        f"¡Catálogo de razas sincronizado con MySQL! Se añadieron {res['total_creados']} nuevas razas oficiales ({res['creados_perros']} perros, {res['creados_gatos']} gatos). Total en DB: {res['total_bd']} razas."
+    )
+    return redirect('panel_admin')
 
 # --- ADOPCIONES ---
 @login_required
